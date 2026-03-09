@@ -37,79 +37,81 @@ body {
 /* ── Typography ── */
 h1, h2, h3, h4, h5, h6 {
   font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.025em;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
   color: var(--color-text);
 }
 
 p {
-  line-height: 1.75;
+  line-height: 1.8;
   color: var(--color-text-secondary);
 }
 
 /* ── Container ── */
 .container {
   width: 100%;
-  max-width: 1200px;
+  max-width: 1120px;
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 24px;
 }
 
 @media (min-width: 640px) {
-  .container { padding: 0 32px; }
+  .container { padding: 0 40px; }
 }
 
 @media (min-width: 1024px) {
   .container { padding: 0 48px; }
 }
 
-/* ── Sections ── */
+/* ── Sections — massive breathing space ── */
 .section {
-  padding: 80px 0;
+  padding: 100px 0;
   position: relative;
 }
 
 @media (min-width: 768px) {
-  .section { padding: 120px 0; }
+  .section { padding: 160px 0; }
 }
 
 @media (min-width: 1024px) {
-  .section { padding: 140px 0; }
+  .section { padding: 200px 0; }
 }
 
 .section-label {
   font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
+  font-weight: 600;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--color-primary);
-  margin-bottom: 16px;
+  margin-bottom: 20px;
   display: inline-block;
 }
 
 .section-title {
-  font-size: 30px;
-  line-height: 1.15;
-  margin-bottom: 20px;
+  font-size: 32px;
+  line-height: 1.1;
+  margin-bottom: 24px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
 }
 
 @media (min-width: 768px) {
-  .section-title { font-size: 42px; }
+  .section-title { font-size: 46px; }
 }
 
 @media (min-width: 1024px) {
-  .section-title { font-size: 48px; }
+  .section-title { font-size: 54px; }
 }
 
 .section-subtitle {
-  font-size: 17px;
-  max-width: 600px;
+  font-size: 18px;
+  max-width: 560px;
   color: var(--color-text-secondary);
-  line-height: 1.75;
+  line-height: 1.8;
 }
 
 @media (min-width: 768px) {
-  .section-subtitle { font-size: 18px; }
+  .section-subtitle { font-size: 19px; }
 }
 
 /* ── Buttons ── */
@@ -121,26 +123,24 @@ p {
   font-weight: 600;
   font-size: 15px;
   border-radius: 10px;
-  padding: 14px 30px;
+  padding: 15px 32px;
   transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   cursor: pointer;
   border: none;
   text-decoration: none;
   white-space: nowrap;
-  position: relative;
-  overflow: hidden;
 }
 
 .btn-primary {
   background: var(--color-primary);
   color: #fff;
-  box-shadow: 0 2px 8px rgba(47, 79, 162, 0.2);
+  box-shadow: 0 2px 8px rgba(47, 79, 162, 0.18);
 }
 
 .btn-primary:hover {
   background: var(--color-primary-dark);
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(47, 79, 162, 0.35);
+  box-shadow: 0 8px 28px rgba(47, 79, 162, 0.3);
 }
 
 .btn-primary:active {
@@ -160,62 +160,37 @@ p {
   transform: translateY(-2px);
 }
 
-.btn-white {
-  background: #fff;
-  color: var(--color-primary);
-  font-weight: 600;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-}
-
-.btn-white:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 30px rgba(0,0,0,0.15);
-}
-
-.btn-outline-white {
-  background: transparent;
-  color: #fff;
-  border: 1.5px solid rgba(255,255,255,0.3);
-}
-
-.btn-outline-white:hover {
-  border-color: #fff;
-  background: rgba(255,255,255,0.1);
-  transform: translateY(-2px);
-}
-
 .btn-lg {
-  padding: 16px 36px;
+  padding: 17px 40px;
   font-size: 16px;
   border-radius: 12px;
 }
 
-/* ── Cards ── */
+/* ── Cards — minimal, no borders ── */
 .card {
-  background: var(--color-bg-elevated);
-  border: 1px solid var(--color-border-light);
+  background: var(--color-bg-subtle);
+  border: none;
   border-radius: 16px;
-  padding: 32px;
+  padding: 40px 36px;
   transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
 .card:hover {
-  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.06);
-  border-color: var(--color-border);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.05);
 }
 
 /* ── Icon container ── */
 .icon-box {
-  width: 52px;
-  height: 52px;
+  width: 48px;
+  height: 48px;
   border-radius: 12px;
   background: var(--color-primary-light);
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 20px;
+  margin-bottom: 24px;
   color: var(--color-primary);
-  font-size: 24px;
+  font-size: 22px;
 }
 
 /* ── Scroll anchor offset for sticky nav ── */
@@ -223,21 +198,12 @@ section[id] {
   scroll-margin-top: 80px;
 }
 
-/* ── Divider ── */
-.section-divider {
-  width: 60px;
-  height: 3px;
-  background: var(--color-primary);
-  border-radius: 3px;
-  margin-bottom: 32px;
-}
-
 /* ── Badge / pill ── */
 .badge {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 14px;
+  padding: 7px 16px;
   border-radius: 100px;
   font-size: 13px;
   font-weight: 600;
@@ -253,7 +219,7 @@ section[id] {
 
 .marquee-track {
   display: flex;
-  animation: marquee 30s linear infinite;
+  animation: marquee 35s linear infinite;
   width: max-content;
 }
 
@@ -263,9 +229,9 @@ section[id] {
 
 /* ── Glassmorphism nav ── */
 .glass-nav {
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
 }
 
 /* ── Selection color ── */
