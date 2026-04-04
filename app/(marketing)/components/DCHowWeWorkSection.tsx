@@ -1,75 +1,92 @@
-"use client";
-
-/* eslint-disable @next/next/no-img-element */
-import { FadeIn, StaggerContainer, StaggerItem } from "./animations";
-
-const steps = [
-  {
-    step: "01",
-    title: "AI Contract Drafting",
-    tagline: '"We draft it for you."',
-    desc: "Enter a Company CIN and our AI fetches the registered office, director details, and auto-fills every field from MCA government records — eliminating manual data entry errors.",
-    features: ["Real-time MCA Integration", "Dynamic Clause Logic", "10,000+ Templates"],
-    image: "/marketing/draftcreator/step-drafting.png",
-  },
-  {
-    step: "02",
-    title: "AI Review & Risk Scoring",
-    tagline: '"We find the hidden risks."',
-    desc: "Upload any third-party PDF. Our AI scans every clause, detects deviations from your standard playbook, and gives an instant Health Check with smart counter-clause suggestions.",
-    features: ["Deviation Detection", "Risk Scoring", "Smart Suggestions"],
-    image: "/marketing/draftcreator/step-review.png",
-  },
-  {
-    step: "03",
-    title: "Sign, Stamp & Notarize",
-    tagline: '"We close the deal digitally."',
-    desc: "Secure Aadhaar e-Signatures, automated state-wise stamp duty payment, and Remote Online Notarization via Video-KYC. Your full legal last-mile — 100% digital.",
-    features: ["Aadhaar e-Signatures", "Auto Stamp Duty", "Video-KYC Notarization"],
-    image: "/marketing/draftcreator/step-execute.png",
-  },
-];
-
 export default function DCHowWeWorkSection() {
-  return (
-    <section className="dc-section">
-      <div className="dc-container">
-        <FadeIn>
-          <div style={{ textAlign: "center", marginBottom: 56 }}>
-            <h2 className="dc-section-title">How It Works</h2>
-            <p className="dc-section-subtitle" style={{ margin: "0 auto" }}>
-              Three simple steps from blank page to fully executed, notarized agreement.
-            </p>
-          </div>
-        </FadeIn>
+  const steps = [
+    {
+      num: "1",
+      title: "Chat-Based AI Drafting",
+      desc: "Describe your contract in plain English or Hindi. Tell the AI the parties, purpose, duration, and key terms. In under 5 minutes, a legally-structured, jurisdiction-aware contract is drafted for you — with proper recitals, operative clauses, representations, and governing law. No legal jargon required from your end.",
+      tags: [
+        { label: "GPT-4 Powered", cls: "tag-ink" },
+        { label: "Indian Law Context", cls: "tag-ink" },
+        { label: "100+ Templates", cls: "tag-ink" },
+        { label: "Hindi Support", cls: "tag-sage" },
+      ],
+    },
+    {
+      num: "2",
+      title: "Review via Email or WhatsApp",
+      desc: "Share the draft with any party via WhatsApp message or email — no app download required on their end. They open a mobile-friendly review link, read the document, leave inline comments, request changes, or approve with a single tap. All revisions are tracked with a clean diff view so you can see exactly what changed and when.",
+      tags: [
+        { label: "WhatsApp Business API", cls: "tag-ink" },
+        { label: "Inline Commenting", cls: "tag-ink" },
+        { label: "Real-time Diff", cls: "tag-sage" },
+        { label: "No App Required", cls: "tag-ink" },
+      ],
+    },
+    {
+      num: "3",
+      title: "OTP-Based e-Signing",
+      desc: "Once all parties agree, each person signs using a one-time password sent to their Aadhaar-linked mobile number. No physical DSC token or digital certificate required. The signing creates a tamper-proof PDF with cryptographic hash, timestamp, device ID, and IP address — a complete legal audit trail valid under Section 5 of the IT Act 2000.",
+      tags: [
+        { label: "Aadhaar OTP", cls: "tag-ink" },
+        { label: "IT Act S.5", cls: "tag-ink" },
+        { label: "Timestamped Audit", cls: "tag-sage" },
+        { label: "Multi-Party", cls: "tag-ink" },
+      ],
+    },
+    {
+      num: "4",
+      title: "e-Stamp Paper Procurement",
+      desc: "Our system automatically calculates the correct stamp duty for your contract type and state — Maharashtra, Delhi, Karnataka, Tamil Nadu or any of 28 states. e-Stamp paper is procured through the SHCIL API, delivered to your dashboard, and pre-filled with party names and contract details. No stamp vendor visit, no court queues, no couriers.",
+      tags: [
+        { label: "SHCIL API", cls: "tag-ink" },
+        { label: "All 28 States", cls: "tag-ink" },
+        { label: "Auto Duty Calc", cls: "tag-sage" },
+        { label: "Pass-through Cost", cls: "tag-ink" },
+      ],
+    },
+    {
+      num: "5",
+      title: "e-Notarisation",
+      desc: "For documents requiring notarisation — power of attorney, affidavits, certain property documents — our empanelled notaries conduct a short video session, verify both parties, and apply a digital notary seal. The notarised document carries a registration number valid across all Indian courts. Everything is done remotely — no physical visit to a notary office ever.",
+      tags: [
+        { label: "Video Notarisation", cls: "tag-ink" },
+        { label: "Registration Act Valid", cls: "tag-ink" },
+        { label: "Pan-India Courts", cls: "tag-sage" },
+        { label: "Remote Only", cls: "tag-ink" },
+      ],
+    },
+  ];
 
-        <StaggerContainer stagger={0.15} className="dc-grid-3">
-          {steps.map((s) => (
-            <StaggerItem key={s.step}>
-              <div className="dc-step-card" style={{ height: "100%" }}>
-                <div className="dc-step-img">
-                  <div className="dc-step-badge">STEP {s.step}</div>
-                  <img src={s.image} alt={s.title} />
-                </div>
-                <div className="dc-step-content">
-                  <h3>{s.title}</h3>
-                  <div className="dc-step-tagline">{s.tagline}</div>
-                  <p style={{ fontSize: 14, lineHeight: 1.7 }}>{s.desc}</p>
-                  <ul className="dc-step-features">
-                    {s.features.map((f) => (
-                      <li key={f}>
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563EB" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                          <polyline points="20 6 9 17 4 12" />
-                        </svg>
-                        {f}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+  return (
+    <section className="sec" id="how-it-works">
+      <div className="hiw-top reveal">
+        <div>
+          <span className="eyebrow">The 5-Step Process</span>
+          <h2 className="sec-h2">From blank page to<br />sealed contract — <em>today.</em></h2>
+          <p className="sec-body">Five automated steps replace weeks of back-and-forth with lawyers, couriers, and government offices. Everything happens in one dashboard.</p>
+        </div>
+        <div className="hiw-stats">
+          <div className="stat-block"><div className="stat-num">&lt; 60 min</div><div className="stat-lbl">Average end-to-end contract completion</div></div>
+          <div className="stat-block"><div className="stat-num">₹ 0</div><div className="stat-lbl">Platform fee to get started</div></div>
+          <div className="stat-block"><div className="stat-num">100%</div><div className="stat-lbl">Legally enforceable under Indian law</div></div>
+        </div>
+      </div>
+
+      <div className="timeline">
+        {steps.map((step, i) => (
+          <div className="t-row" key={i} style={{ transitionDelay: `${0.05 + i * 0.07}s` }}>
+            <div className="t-num">{step.num}</div>
+            <div className="t-content">
+              <div className="t-title">{step.title}</div>
+              <div className="t-desc">{step.desc}</div>
+              <div className="t-tags">
+                {step.tags.map((tag) => (
+                  <span key={tag.label} className={`tag ${tag.cls}`}>{tag.label}</span>
+                ))}
               </div>
-            </StaggerItem>
-          ))}
-        </StaggerContainer>
+            </div>
+          </div>
+        ))}
       </div>
     </section>
   );

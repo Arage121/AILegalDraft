@@ -1,121 +1,108 @@
 "use client";
-
-/* eslint-disable @next/next/no-img-element */
-import { FadeIn, StaggerContainer, StaggerItem } from "./animations";
+import { useModal } from "./ModalContext";
 
 export default function DCHero() {
+  const { openAuth } = useModal();
   return (
-    <section id="hero" className="dc-hero">
-      <div className="dc-container">
-        {/* Hero Card */}
-        <FadeIn>
-          <div className="dc-hero-card">
-            {/* Document icon */}
-            <div className="dc-hero-icon">
-              <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" width="48" height="48">
-                <rect x="8" y="4" width="28" height="36" rx="4" fill="#2563EB" fillOpacity="0.12"/>
-                <path d="M14 16h20M14 22h20M14 28h14" stroke="#2563EB" strokeWidth="2.5" strokeLinecap="round"/>
-                <circle cx="36" cy="36" r="8" fill="#2563EB"/>
-                <path d="M33 36l2 2 4-4" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-              </svg>
+    <section className="hero">
+      <div className="hero-grid"></div>
+      <div className="hero-glow"></div>
+
+      {/* Floating doc cards */}
+      <div className="f-card fc1">
+        <div className="fc-label">NDA · AI Drafting</div>
+        <div className="fc-title">Non-Disclosure Agreement</div>
+        <div className="fc-lines">
+          <div className="fc-line"></div><div className="fc-line"></div><div className="fc-line s"></div>
+        </div>
+        <div className="fc-status"><div className="fc-dot" style={{ background: "var(--navy)" }}></div><span style={{ fontSize: "11px", fontWeight: 500, color: "#1B2D5B" }}>AI drafting clause 3…</span></div>
+      </div>
+
+      <div className="f-card fc2">
+        <div className="fc-label">Rent Agreement · Review</div>
+        <div className="fc-title">Sent via WhatsApp</div>
+        <div className="fc-lines">
+          <div className="fc-line"></div><div className="fc-line s"></div>
+        </div>
+        <div className="fc-status"><div className="fc-dot" style={{ background: "var(--sage)" }}></div><span style={{ fontSize: "11px", fontWeight: 500, color: "var(--sage)" }}>Awaiting 2nd party</span></div>
+      </div>
+
+      <div className="f-card fc3">
+        <div className="fc-label">Vendor Contract · Complete</div>
+        <div className="fc-title">e-Notarised & Sealed</div>
+        <div className="fc-lines">
+          <div className="fc-line"></div><div className="fc-line"></div>
+        </div>
+        <div className="fc-status"><div className="fc-dot" style={{ background: "var(--sage)" }}></div><span style={{ fontSize: "11px", fontWeight: 500, color: "var(--sage)" }}>Cert ID: DC-2025-07842 ✓</span></div>
+      </div>
+
+      <div className="hero-eyebrow">
+        <div className="eyebrow-dot"></div>
+        <span className="eyebrow-text">India&apos;s First End-to-End AI Contract Platform · Zero Cost to Start</span>
+      </div>
+
+      <h1 className="hero-h1">
+        Contracts drafted,<br />signed & <span className="acc">notarised</span><br />in 60 minutes.
+      </h1>
+
+      <p className="hero-sub">
+        Describe your agreement in plain language. Draft Creator&apos;s AI handles drafting, WhatsApp review, OTP signing, e-stamp procurement, and notarisation — start to finish, in one platform.
+      </p>
+
+      <div className="hero-cta">
+        <button className="btn-hp" onClick={() => openAuth("signup")}>Create Your First Draft →</button>
+        <a href="#how-it-works" className="btn-hg">See How It Works</a>
+      </div>
+
+      <div className="hero-note">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        No credit card required &nbsp;·&nbsp; IT Act 2000 compliant &nbsp;·&nbsp; Works pan-India &nbsp;·&nbsp; Reviewed by licensed lawyers
+      </div>
+
+      {/* Browser mockup */}
+      <div className="mockup-wrap">
+        <div className="browser">
+          <div className="b-bar">
+            <div className="b-dots"><span className="bd1"></span><span className="bd2"></span><span className="bd3"></span></div>
+            <div className="b-url">app.draftcreator.in/drafts/new</div>
+          </div>
+          <div className="b-body">
+            <div className="b-side">
+              <div className="b-side-lbl">My Contracts</div>
+              <div className="b-row on">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                Rent Agreement <span className="b-pill pai">AI</span>
+              </div>
+              <div className="b-row">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                Freelance NDA <span className="b-pill prev">Review</span>
+              </div>
+              <div className="b-row">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                Vendor Agreement <span className="b-pill pok">Done ✓</span>
+              </div>
             </div>
-
-            <div className="dc-hero-tags">
-              <span className="dc-tag">AI-Powered</span>
-              <span className="dc-tag">Execution-First</span>
-              <span className="dc-tag">Govt. Compliant</span>
-            </div>
-
-            <h1>
-              AI Contract Drafting &{" "}
-              <span className="dc-blue">Digital Execution</span> Platform
-            </h1>
-
-            <p className="dc-hero-desc">
-              Why wait days for a contract? Move from a blank page to a notarized agreement in under <strong>60 minutes</strong>.
-            </p>
-
-            <p className="dc-hero-login">
-              Already have an account?{" "}
-              <a href="#">Login</a>
-            </p>
-
-            <div className="dc-hero-ctas">
-              <a href="#" className="dc-btn dc-btn-blue" style={{ padding: "14px 32px", fontSize: 15 }}>
-                Sign Up for Free
-              </a>
-              <a href="#" className="dc-btn dc-btn-outline" style={{ padding: "14px 32px", fontSize: 15 }}>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/>
-                </svg>
-                Play Demo
-              </a>
-            </div>
-
-            {/* Decorative document images at bottom corners */}
-            <div className="dc-hero-img-left">
-              <img src="/marketing/draftcreator/contract-left.png" alt="Digital contract signing" />
-            </div>
-            <div className="dc-hero-img-right">
-              <img src="/marketing/draftcreator/contract-right.png" alt="Stamp duty certificate" />
+            <div className="b-main">
+              <div className="b-doc-title">Residential Lease Agreement — Mumbai</div>
+              <div className="b-prog">
+                <div className="b-step done"></div>
+                <div className="b-step done"></div>
+                <div className="b-step act"></div>
+                <div className="b-step"></div>
+                <div className="b-step"></div>
+              </div>
+              <div className="b-ai-badge"><span></span>AI drafting Clause 4 — Rent & Deposit Terms…</div>
+              <div className="b-lines">
+                <div className="b-line w100"></div>
+                <div className="b-line w92"></div>
+                <div className="b-line w85"></div>
+                <div className="b-line w100"></div>
+                <div className="b-line w70"></div>
+                <div className="b-line w55"></div>
+              </div>
             </div>
           </div>
-        </FadeIn>
-
-        {/* Stats bar */}
-        <StaggerContainer stagger={0.12} className="dc-stats-bar">
-          <StaggerItem>
-            <div className="dc-stat-card" style={{ position: "relative" }}>
-              <div className="dc-stat-badge">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563EB" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/>
-                </svg>
-              </div>
-              <div className="dc-stat-text">
-                <h3>60 min</h3>
-                <div className="dc-stat-label">Contract Lifecycle</div>
-                <p>Blank page to notarized agreement, in under one hour.</p>
-              </div>
-              <div className="dc-stat-img-wrap">
-                <img src="/marketing/draftcreator/stat-contract.png" alt="Contract" />
-              </div>
-            </div>
-          </StaggerItem>
-          <StaggerItem>
-            <div className="dc-stat-card" style={{ position: "relative" }}>
-              <div className="dc-stat-badge">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563EB" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-                </svg>
-              </div>
-              <div className="dc-stat-text">
-                <h3>10k+</h3>
-                <div className="dc-stat-label">Legal Templates</div>
-                <p>Optimized templates for every Indian law use-case.</p>
-              </div>
-              <div className="dc-stat-img-wrap">
-                <img src="/marketing/draftcreator/stat-templates.png" alt="Templates" />
-              </div>
-            </div>
-          </StaggerItem>
-          <StaggerItem>
-            <div className="dc-stat-card" style={{ position: "relative" }}>
-              <div className="dc-stat-badge">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563EB" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-                </svg>
-              </div>
-              <div className="dc-stat-text">
-                <h3>500+</h3>
-                <div className="dc-stat-label">Companies Trust Us</div>
-                <p>Ditched the 7-day contract cycle for the 60-min workflow.</p>
-              </div>
-              <div className="dc-stat-img-wrap">
-                <img src="/marketing/draftcreator/stat-teams.png" alt="Teams" />
-              </div>
-            </div>
-          </StaggerItem>
-        </StaggerContainer>
+        </div>
       </div>
     </section>
   );

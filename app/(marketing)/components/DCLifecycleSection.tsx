@@ -1,145 +1,53 @@
-"use client";
-
-import React from "react";
-import { FadeIn } from "./animations";
-
-const steps = [
-  {
-    step: 1,
-    title: "AI Creation",
-    desc: "Draft contracts using real-time MCA data. Auto-fill CIN, director details, and addresses from government records.",
-    icon: (
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2563EB" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
-      </svg>
-    ),
-  },
-  {
-    step: 2,
-    title: "Smart Review",
-    desc: "AI-powered risk detection and redlining. Compares drafts against your standard playbook and scores every clause.",
-    icon: (
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2563EB" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
-      </svg>
-    ),
-  },
-  {
-    step: 3,
-    title: "Digital Sign",
-    desc: "Secure Aadhaar e-Signatures for legally binding execution. Fully compliant with the IT Act 2000.",
-    icon: (
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2563EB" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M3 15v4c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2v-4M17 9l-5 5-5-5M12 12.8V2.5"/>
-      </svg>
-    ),
-  },
-  {
-    step: 4,
-    title: "Instant Stamp",
-    desc: "Automated state-wise stamp duty payment. Real-time rates for Maharashtra, Delhi, Karnataka, and more.",
-    icon: (
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2563EB" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="2" y="6" width="20" height="12" rx="2"/><path d="M12 12h.01"/><path d="M17 12h.01"/><path d="M7 12h.01"/>
-      </svg>
-    ),
-  },
-  {
-    step: 5,
-    title: "Notarization",
-    desc: "Remote Online Notarization via Video-KYC. No more hunting for Notaries during business hours.",
-    icon: (
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2563EB" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-      </svg>
-    ),
-  },
-  {
-    step: 6,
-    title: "Secure Vault",
-    desc: "256-bit AES encrypted document repository with full audit trails, renewal alerts, and searchable repository.",
-    icon: (
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2563EB" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-      </svg>
-    ),
-  },
-];
-
 export default function DCLifecycleSection() {
-  const [offset, setOffset] = React.useState(0);
-  const [visibleCount, setVisibleCount] = React.useState(4);
-
-  React.useEffect(() => {
-    const update = () => {
-      if (window.innerWidth < 640) setVisibleCount(1);
-      else if (window.innerWidth < 1024) setVisibleCount(2);
-      else setVisibleCount(4);
-    };
-    update();
-    window.addEventListener("resize", update);
-    return () => window.removeEventListener("resize", update);
-  }, []);
-
-  const maxOffset = Math.max(0, steps.length - visibleCount);
+  const cards = [
+    {
+      icon: "M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z",
+      title: "Individuals & Families",
+      desc: "Tenant or landlord, buyer or seller — protect your interests with proper contracts without needing to hire a lawyer for every transaction. Get legally valid agreements in minutes, not weeks.",
+    },
+    {
+      icon: "M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z",
+      title: "Freelancers & Agencies",
+      desc: "Stop working without signed contracts. Send your service agreement via WhatsApp for every new client and get it OTP-signed before any project starts — in under 10 minutes.",
+    },
+    {
+      icon: "M13 10V3L4 14h7v7l9-11h-7z",
+      title: "Startups & SMEs",
+      desc: "Close deals faster, onboard vendors securely, and protect your IP — without a full-time legal team. Integrate our API into your CRM to auto-generate contracts at deal close.",
+    },
+    {
+      icon: "M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2",
+      title: "Law Firms & CAs",
+      desc: "Handle 10× the volume with AI-assisted first drafts. White-label the platform for your clients, manage all contracts from a single dashboard, and automate stamp duty procurement state-wise.",
+    },
+    {
+      icon: "M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4",
+      title: "Real Estate & Brokers",
+      desc: "Generate rent agreements and sale deeds for every property transaction. Auto-procure the right stamp paper per state. Built for high-volume brokers and property managers.",
+    },
+    {
+      icon: "M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0112 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z",
+      title: "EdTech & HR Platforms",
+      desc: "Embed contract generation into your onboarding flows. Internship letters, course agreements, and T&Cs — auto-generated and signed via API without leaving your application.",
+    },
+  ];
 
   return (
-    <section className="dc-section" style={{ background: "linear-gradient(180deg, rgba(219,234,254,0.18) 0%, var(--dc-bg) 100%)" }}>
-      <div className="dc-container">
-        <FadeIn>
-          <div style={{ textAlign: "center", marginBottom: 56 }}>
-            <h2 className="dc-section-title">
-              The 60-Minute Contract Lifecycle:
-              <br />
-              From Creation to Notarization
-            </h2>
-            <p className="dc-section-subtitle" style={{ margin: "0 auto" }}>
-              Stop jumping between tools. Draft Creator integrates the entire value chain under one roof.
-            </p>
-          </div>
-        </FadeIn>
-
-        <FadeIn delay={0.2}>
-          <div className="dc-carousel-wrap">
-            <div
-              className="dc-carousel-track"
-              style={{ transform: `translateX(-${offset * (100 / visibleCount)}%)` }}
-            >
-              {steps.map((s) => (
-                <div key={s.step} className="dc-carousel-card">
-                  <div className="dc-card-icon-wrap" style={{ margin: "0 auto 20px" }}>
-                    {s.icon}
-                  </div>
-                  <h3 style={{ fontSize: 18, fontWeight: 700, marginBottom: 12 }}>
-                    {s.step}. {s.title}
-                  </h3>
-                  <p style={{ fontSize: 14, color: "var(--dc-text-secondary)", lineHeight: 1.6 }}>
-                    {s.desc}
-                  </p>
-                </div>
-              ))}
+    <section className="sec sec-alt" id="who">
+      <div className="reveal">
+        <span className="eyebrow">Built For</span>
+        <h2 className="sec-h2">Used by individuals, firms,<br />and <em>everyone in between.</em></h2>
+      </div>
+      <div className="who-grid">
+        {cards.map((card) => (
+          <div className="who-card reveal" key={card.title}>
+            <div className="who-icon">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5"><path d={card.icon}/></svg>
             </div>
+            <div className="who-title">{card.title}</div>
+            <div className="who-desc">{card.desc}</div>
           </div>
-
-          <div className="dc-carousel-nav">
-            <button
-              className="dc-carousel-btn"
-              onClick={() => setOffset(Math.max(0, offset - 1))}
-              disabled={offset === 0}
-              aria-label="Previous"
-            >
-              ‹
-            </button>
-            <button
-              className="dc-carousel-btn"
-              onClick={() => setOffset(Math.min(maxOffset, offset + 1))}
-              disabled={offset >= maxOffset}
-              aria-label="Next"
-            >
-              ›
-            </button>
-          </div>
-        </FadeIn>
+        ))}
       </div>
     </section>
   );

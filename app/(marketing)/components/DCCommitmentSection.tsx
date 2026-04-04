@@ -1,84 +1,45 @@
-"use client";
-
-import { FadeIn, SlideIn, AnimatedCounter } from "./animations";
-
 export default function DCCommitmentSection() {
+  const badges = [
+    {
+      icon: "M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z",
+      title: "IT Act 2000 — S.5",
+      desc: "Electronic signatures legally equivalent to physical signatures in India",
+    },
+    {
+      icon: "M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z",
+      title: "Indian Evidence Act — S.65B",
+      desc: "Electronic records admissible as court evidence",
+    },
+    {
+      icon: "M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z",
+      title: "Indian Stamp Act — e-SHCIL",
+      desc: "Digital stamp paper legally equivalent to physical stamp paper",
+    },
+    {
+      icon: "M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z",
+      title: "Registration Act — Section 17",
+      desc: "e-Notarisation valid across all Indian courts and jurisdictions",
+    },
+  ];
+
   return (
-    <section id="about" className="dc-section">
-      <div className="dc-container">
-        <div className="dc-commitment-layout">
-          {/* Left text */}
-          <SlideIn direction="left">
-            <div>
-              <h2 className="dc-section-title" style={{ textAlign: "left" }}>
-                We Are Redefining
-                <br />
-                the Backbone of Business
-              </h2>
-              <p className="dc-section-subtitle" style={{ marginBottom: 24 }}>
-                At Draft Creator, we believe legal compliance shouldn&apos;t be a bottleneck. Our mission is to bridge the gap between &quot;Writing&quot; and &quot;Executing.&quot;
-              </p>
-              <p className="dc-section-subtitle" style={{ fontSize: 15, marginBottom: 32 }}>
-                By combining AI intelligence with government-authorized digital infrastructure, we empower every business to close deals at the speed of thought.
-              </p>
-              <a href="#" className="dc-btn dc-btn-dark">
-                More About Us
-              </a>
-            </div>
-          </SlideIn>
-
-          {/* Right cards */}
-          <SlideIn direction="right">
-            <div>
-              {/* Main stat card */}
-              <div className="dc-co2-card">
-                <div className="dc-co2-bg">AI</div>
-                <div className="dc-co2-label">TEAMS USING DRAFT CREATOR</div>
-                <div className="dc-co2-number">
-                  <AnimatedCounter value={500} suffix="+" />
-                </div>
-                <p style={{ color: "rgba(255,255,255,0.7)", fontSize: 15, lineHeight: 1.6, position: "relative", zIndex: 1 }}>
-                  Companies have ditched the 7-day contract cycle. Their legal teams now close agreements in under 60 minutes — every time.
-                </p>
+    <section className="sec" id="compliance">
+      <div className="comp-inner">
+        <div className="reveal">
+          <span className="eyebrow">Legal Validity</span>
+          <h2 className="sec-h2">Not just digital —<br /><em>legally bulletproof.</em></h2>
+          <p className="sec-body">Every contract generated and executed on Draft Creator is valid under Indian law. We've built our workflows to comply with every relevant statute, so you never have to second-guess whether your document will hold up in court.</p>
+        </div>
+        <div className="comp-badges reveal">
+          {badges.map((badge) => (
+            <div className="comp-badge" key={badge.title}>
+              <div className="comp-badge-icon">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5"><path d={badge.icon}/></svg>
               </div>
-
-              {/* Stat cards row */}
-              <div className="dc-commitment-stats">
-                <FadeIn delay={0.2}>
-                  <div className="dc-commitment-stat">
-                    <div className="dc-commitment-stat-header">
-                      <h4>Legal Templates Available</h4>
-                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--dc-text-muted)" strokeWidth="2">
-                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
-                      </svg>
-                    </div>
-                    <div className="dc-commitment-stat-number">
-                      <AnimatedCounter value={10000} suffix="+" />
-                    </div>
-                    <p style={{ fontSize: 14 }}>
-                      Templates optimized for Indian law across every use-case.
-                    </p>
-                  </div>
-                </FadeIn>
-                <FadeIn delay={0.3}>
-                  <div className="dc-commitment-stat">
-                    <div className="dc-commitment-stat-header">
-                      <h4>Time Saved Per Contract</h4>
-                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--dc-text-muted)" strokeWidth="2">
-                        <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
-                      </svg>
-                    </div>
-                    <div className="dc-commitment-stat-number">
-                      <AnimatedCounter value={7} suffix=" days" />
-                    </div>
-                    <p style={{ fontSize: 14 }}>
-                      Average time saved per agreement against the traditional process.
-                    </p>
-                  </div>
-                </FadeIn>
-              </div>
+              <div className="comp-badge-title">{badge.title}</div>
+              <div className="comp-badge-desc">{badge.desc}</div>
             </div>
-          </SlideIn>
+          ))}
         </div>
       </div>
     </section>

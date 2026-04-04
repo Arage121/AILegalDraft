@@ -1,14 +1,17 @@
 import "./draftcreator.css";
+import { ModalProvider } from "./components/ModalContext";
+import ModalShell from "./components/ModalShell";
 import DCNavbar from "./components/DCNavbar";
 import DCHero from "./components/DCHero";
+import DCTrustStrip from "./components/DCTrustStrip";
+import DCHowWeWorkSection from "./components/DCHowWeWorkSection";
+import DCProductsSection from "./components/DCProductsSection";
 import DCChallengesSection from "./components/DCChallengesSection";
 import DCLifecycleSection from "./components/DCLifecycleSection";
-import DCPartnersSection from "./components/DCPartnersSection";
-import DCProductsSection from "./components/DCProductsSection";
-import DCHowWeWorkSection from "./components/DCHowWeWorkSection";
 import DCCommitmentSection from "./components/DCCommitmentSection";
 import DCTestimonialsSection from "./components/DCTestimonialsSection";
 import DCFAQSection from "./components/DCFAQSection";
+import DCAboutSection from "./components/DCAboutSection";
 import DCCTA from "./components/DCCTA";
 import DCFooter from "./components/DCFooter";
 
@@ -20,19 +23,28 @@ export const metadata = {
 
 export default function Home() {
   return (
-    <div className="dc-page">
+    <ModalProvider>
+      {/* 
+          ModalShell handles LandingInteractivity + Modals (lazy-loaded).
+          DCNavbar, DCHero, and DCCTA are context-aware client components.
+          All other sections (TrustStrip, HowWeWork, etc.) are pure Server Components (SSR).
+      */}
+      <ModalShell />
       <DCNavbar />
       <DCHero />
+      
+      <DCTrustStrip />
+      <DCHowWeWorkSection />
+      <DCProductsSection />
       <DCChallengesSection />
       <DCLifecycleSection />
-      <DCPartnersSection />
-      <DCProductsSection />
-      <DCHowWeWorkSection />
       <DCCommitmentSection />
       <DCTestimonialsSection />
       <DCFAQSection />
+      <DCAboutSection />
+      
       <DCCTA />
       <DCFooter />
-    </div>
+    </ModalProvider>
   );
 }

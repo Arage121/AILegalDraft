@@ -1,105 +1,93 @@
 "use client";
-
-import React from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { FadeIn, SlideIn } from "./animations";
+import { useState, useRef } from "react";
 
 const faqs = [
   {
-    q: "What is Draft Creator?",
-    a: "Draft Creator is the world's first 'Execution-First' AI legal platform. It lets you move from a blank page to a fully notarized agreement in under 60 minutes — combining AI drafting, smart review, Aadhaar e-Signature, stamp duty payment, and Remote Online Notarization under one roof.",
+    q: "Are contracts from Draft Creator legally valid in India?",
+    a: "Yes. Every contract generated on Draft Creator is legally valid under Indian law. OTP-based e-signatures comply with Section 5 of the IT Act 2000 (electronically signed documents are equivalent to physically signed ones). Electronic records are admissible as court evidence under Section 65B of the Indian Evidence Act. e-Stamp paper procured via SHCIL is legally equivalent to physical stamp paper. All templates are drafted by licensed Indian lawyers and reviewed for compliance before going live.",
   },
   {
-    q: "How does MCA data auto-fill work?",
-    a: "Simply enter a Company Identification Number (CIN), and our AI fetches the registered office address, director names, and company details directly from Ministry of Corporate Affairs government records. No manual typing — no errors.",
+    q: "Do I need to visit a government office, notary, or stamp vendor?",
+    a: "No. The entire process is 100% digital and remote. e-Stamp paper is procured via the SHCIL API and delivered electronically to your dashboard — no stamp vendor visit required. e-Notarisation is done via a short video session with an empanelled notary — no physical visit required. All parties can review and sign from their mobile phone, anywhere in India.",
   },
   {
-    q: "Are the e-Signatures legally valid in India?",
-    a: "Yes. We use Aadhaar-linked e-Signatures which are fully recognized under the Information Technology Act 2000 and the Indian Evidence Act. Every signed document carries a tamper-proof audit trail.",
+    q: "What types of contracts can I create?",
+    a: "Draft Creator supports 100+ contract types across rental & property, employment & HR, freelance & services, business & startups, and legal & personal categories. This includes residential and commercial lease agreements, NDAs, founders agreements, shareholder agreements, service agreements, employment contracts, power of attorney, affidavits, loan agreements, and much more. All templates are state-specific and compliant with applicable Indian law.",
   },
   {
-    q: "How does the stamp duty calculator work?",
-    a: "Draft Creator maintains a real-time database of stamp duty rates for all Indian states. When you finalize a document, we automatically calculate the correct duty for your state, process the digital payment through our integrated gateway, and append a legally valid e-stamp certificate to your PDF.",
+    q: "How does the WhatsApp review and signing work?",
+    a: "Once you create a draft, you can share it with the other party via WhatsApp or email — they don't need to download any app. They receive a mobile-friendly review link, can read the document, leave inline comments, request clause changes, or approve it with a single tap. Once approved, they receive an OTP on their Aadhaar-linked mobile number to electronically sign. The entire flow works on any smartphone browser.",
   },
   {
-    q: "What is Remote Online Notarization (RON)?",
-    a: "RON allows you to get your document notarized by a government-authorized Notary via a video call — from your phone or laptop. No more taking half a day off to find a Notary. Draft Creator handles scheduling and identity verification through our Video-KYC system.",
+    q: "How much does it cost?",
+    a: "Creating an account and generating draft contracts is free. You pay only when you initiate execution — e-signing, e-stamping, or e-notarisation. Stamp duty is passed through at actual cost (no markup). e-Signing fees start at ₹99 per document. e-Notarisation is priced based on document type. There are no hidden platform fees or monthly subscriptions for standard usage.",
   },
   {
-    q: "Is my data secure on Draft Creator?",
-    a: "Absolutely. The Agreement Vault uses 256-bit AES encryption for all stored documents. Every action on a document — every edit, every signature, every stamp — is logged in a tamper-proof audit trail. We are ISO 27001 Certified and SOC2 Type II Compliant.",
-  },
-  {
-    q: "Can I use Draft Creator for personal documents?",
-    a: "Yes. Draft Creator is built for everyone, from enterprise legal teams to individual users. You can create personal documents like Name Change Affidavits, Rent Agreements, Gift Deeds, and Wills — all optimized for Indian law.",
-  },
-  {
-    q: "How much does it cost to get started?",
-    a: "Your first 2 drafts are completely free — no credit card required. Paid plans are based on the volume of documents and features required. Book a personalized demo to see how we can automate your specific industry workflow.",
+    q: "Is my data and document secure?",
+    a: "Yes. All contracts are stored in an AES-256 encrypted vault. Documents in transit use TLS 1.3 encryption. We never share your contracts or party details with third parties. Access is role-controlled — only parties you explicitly add can see a document. You can generate a signed completion certificate for any executed contract at any time, which includes a cryptographic hash for tamper verification.",
   },
 ];
 
-export default function DCFAQSection() {
-  const [activeIndex, setActiveIndex] = React.useState<number | null>(0);
+function FAQItem({ faq, index, openIndex, setOpenIndex }: {
+  faq: { q: string; a: string };
+  index: number;
+  openIndex: number | null;
+  setOpenIndex: (i: number | null) => void;
+}) {
+  const contentRef = useRef<HTMLDivElement>(null);
+  const isOpen = openIndex === index;
+
+  const toggle = () => setOpenIndex(isOpen ? null : index);
 
   return (
-    <section className="dc-section">
-      <div className="dc-container">
-        <div className="dc-faq-layout">
-          {/* Left side */}
-          <SlideIn direction="left">
-            <div>
-              <h2 className="dc-section-title" style={{ textAlign: "left" }}>
-                Common
-                <br />
-                <span className="dc-blue" style={{ fontStyle: "italic" }}>Questions</span>
-              </h2>
-              <p className="dc-section-subtitle" style={{ marginBottom: 32 }}>
-                Everything you need to know about Draft Creator and our AI contract execution platform.
-              </p>
-              <a href="#contact" className="dc-btn dc-btn-outline">
-                Get in Touch
-              </a>
-            </div>
-          </SlideIn>
+    <div className={`faq-item${isOpen ? " open" : ""}`}>
+      <div className="faq-q" onClick={toggle}>
+        <span className="faq-q-text">{faq.q}</span>
+        <div className="faq-ico">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
+            <path d="M12 4v16m8-8H4" />
+          </svg>
+        </div>
+      </div>
+      <div
+        ref={contentRef}
+        className="faq-panel"
+        style={{
+          maxHeight: isOpen ? (contentRef.current?.scrollHeight ?? 600) + "px" : "0px",
+          opacity: isOpen ? 1 : 0,
+          overflow: "hidden",
+          transition: "max-height 0.42s cubic-bezier(0.4,0,0.2,1), opacity 0.3s ease",
+        }}
+      >
+        <div className="faq-a">{faq.a}</div>
+      </div>
+    </div>
+  );
+}
 
-          {/* Right side - FAQ accordion */}
-          <FadeIn delay={0.2}>
-            <div>
-              {faqs.map((faq, i) => (
-                <div key={i} className="dc-faq-item">
-                  <button
-                    className={`dc-faq-question ${activeIndex === i ? "dc-active" : ""}`}
-                    onClick={() => setActiveIndex(activeIndex === i ? null : i)}
-                  >
-                    <span>{faq.q}</span>
-                    <div className="dc-faq-toggle">
-                      <motion.span
-                        animate={{ rotate: activeIndex === i ? 45 : 0 }}
-                        transition={{ duration: 0.2 }}
-                        style={{ display: "inline-block", lineHeight: 1 }}
-                      >
-                        +
-                      </motion.span>
-                    </div>
-                  </button>
-                  <AnimatePresence initial={false}>
-                    {activeIndex === i && (
-                      <motion.div
-                        className="dc-faq-answer"
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.3, ease: [0.25, 0.46, 0.45, 0.94] }}
-                      >
-                        <p>{faq.a}</p>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-              ))}
-            </div>
-          </FadeIn>
+export default function DCFAQSection() {
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
+
+  return (
+    <section className="sec sec-alt">
+      <div className="faq-inner">
+        <div className="reveal">
+          <span className="eyebrow">FAQ</span>
+          <h2 className="sec-h2">Questions we<br />get <em>a lot.</em></h2>
+          <p className="sec-body" style={{ marginTop: "18px" }}>
+            Still have questions? Chat with us on WhatsApp — we respond within 2 hours on business days.
+          </p>
+        </div>
+        <div className="faq-list reveal">
+          {faqs.map((faq, i) => (
+            <FAQItem
+              key={i}
+              faq={faq}
+              index={i}
+              openIndex={openIndex}
+              setOpenIndex={setOpenIndex}
+            />
+          ))}
         </div>
       </div>
     </section>

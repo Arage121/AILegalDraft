@@ -1,82 +1,45 @@
-"use client";
-
-import { FadeIn, StaggerContainer, StaggerItem } from "./animations";
-
-const painPoints = [
-  {
-    title: "Manual Data Entry",
-    desc: "Spending hours double-checking CINs and director addresses. One error can void an entire agreement.",
-    icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
-        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
-      </svg>
-    ),
-    featured: false,
-  },
-  {
-    title: "The Stamp Paper Chase",
-    desc: "Sending couriers across town to find authorized vendors. A physical chase in a digital world.",
-    icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 4v5h-3"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
-      </svg>
-    ),
-    featured: false,
-  },
-  {
-    title: "Compliance Bottleneck",
-    desc: "Complex state-wise stamp duties and evolving regulations make it almost impossible to stay current.",
-    icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-      </svg>
-    ),
-    featured: true,
-  },
-  {
-    title: "The Notary Hunt",
-    desc: "Searching for available Notaries during business hours blocks your deal from crossing the finish line.",
-    icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
-      </svg>
-    ),
-    featured: false,
-  },
-];
-
 export default function DCChallengesSection() {
-  return (
-    <section id="challenges" className="dc-section">
-      <div className="dc-container">
-        <FadeIn>
-          <div style={{ textAlign: "center", marginBottom: 56 }}>
-            <h2 className="dc-section-title">
-              The Problems We
-              <br />
-              Were Born to Solve
-            </h2>
-            <p className="dc-section-subtitle" style={{ margin: "0 auto" }}>
-              In the fast-paced world of Indian business, you can launch a startup in minutes—but getting a contract signed takes weeks.
-            </p>
-          </div>
-        </FadeIn>
+  const cases = [
+    {
+      icon: "M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6",
+      title: "Rental & Housing",
+      items: ["Residential lease agreements", "Commercial property leases", "Leave & licence agreements", "PG & hostel agreements", "Tenant eviction notices"],
+    },
+    {
+      icon: "M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z",
+      title: "Business & Startups",
+      items: ["Founders agreements", "Term sheets & SHA", "Vendor & supplier contracts", "IP assignment agreements", "ESOP letters"],
+    },
+    {
+      icon: "M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z",
+      title: "Freelancers & Creators",
+      items: ["Service level agreements", "NDAs & confidentiality", "Retainer contracts", "Content licensing deeds", "Project scoping docs"],
+    },
+    {
+      icon: "M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z",
+      title: "HR & Employment",
+      items: ["Offer letters", "Employment agreements", "Non-compete clauses", "Appraisal letters", "Full & final settlements"],
+    },
+  ];
 
-        <StaggerContainer stagger={0.1} className="dc-grid-4">
-          {painPoints.map((c) => (
-            <StaggerItem key={c.title}>
-              <div className={`dc-card ${c.featured ? "dc-card-blue" : ""}`} style={{ height: "100%" }}>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 20 }}>
-                  <div className="dc-card-divider" />
-                  <div className="dc-card-icon-wrap">{c.icon}</div>
-                </div>
-                <h3 style={{ fontSize: 20, marginBottom: 12 }}>{c.title}</h3>
-                <p style={{ fontSize: 14, lineHeight: 1.6 }}>{c.desc}</p>
-              </div>
-            </StaggerItem>
-          ))}
-        </StaggerContainer>
+  return (
+    <section className="sec">
+      <div className="reveal">
+        <span className="eyebrow">Use Cases</span>
+        <h2 className="sec-h2">The contracts people make<br />most — <em>simplified.</em></h2>
+      </div>
+      <div className="uc-grid">
+        {cases.map((uc) => (
+          <div className="uc-card reveal" key={uc.title}>
+            <div className="uc-icon">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5"><path d={uc.icon}/></svg>
+            </div>
+            <div className="uc-title">{uc.title}</div>
+            <ul className="uc-list">
+              {uc.items.map((item) => <li key={item}>{item}</li>)}
+            </ul>
+          </div>
+        ))}
       </div>
     </section>
   );

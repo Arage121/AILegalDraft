@@ -29,7 +29,7 @@ export default function MarketingLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${inter.variable}`}>{children}</body>
+      <body className={`${inter.variable}`} suppressHydrationWarning>{children}</body>
     </html>
   );
 }
